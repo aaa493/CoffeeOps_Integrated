@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoffeeOps AI · 排班工作台</title><link rel="stylesheet" href="/studio/style.css">
+<script defer src="/client.js"></script><script defer src="/widgets.js"></script><script src="/studio/app.js" defer></script>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><span aria-hidden="true">☕</span><div>CoffeeOps AI<small>门店运营工作台</small></div></div>
+  <nav aria-label="工作台导航"><a href="/studio/">排班工作台</a><a href="/studio/menu">咖啡菜单与预约</a><a href="/studio/bar">预约制作台</a><a href="/studio/employees">员工信息</a><a href="/studio/records">处理记录</a><a href="/">运营总览</a></nav>
+</aside>
+<main>
+  <div class="content" id="work-page" hidden>
+    <section class="card" id="schedule">
+      <h1>周排班</h1>
+      <div id="schedule-stores" class="store-switch" role="group" aria-label="排班门店"></div>
+      <div id="week" aria-label="选择星期"></div>
+      <div class="table-wrap"><table class="shift-table"><thead><tr><th>班次</th><th>时段</th><th>咖啡师</th><th>收银</th></tr></thead><tbody id="shift-list"></tbody></table></div>
+      <div id="manager-visit" class="visit"></div>
+      <div id="special-duty" class="visit"></div>
+    </section>
+    <div class="columns" id="dispatch">
+      <section class="card"><h2>提交请假消息</h2>
+        <form id="intake"><label for="message">员工与请假时间</label><p class="hint" id="parser-mode" role="status"></p>
+          <textarea id="message" required maxlength="600" placeholder="例如：周一早班林可和许晴都临时请假。"></textarea>
+          <p class="hint">可在一条消息里说明两位员工的请假情况。</p>
+          <div class="samples" role="group" aria-label="请假示例">
+            <button type="button" id="relay-example" data-message="叶舟周一晚班请假。">演示分段接力</button>
+            <button type="button" data-message="夏棠周一 09:00–12:00 请假。">专席咖啡师请假</button>
+            <button type="button" data-message="周一 08:00–13:00，禾岸咖啡的林可临时请假。">同店早班</button>
+            <button type="button" data-message="周一 08:00–13:00，栖桥咖啡的宋雨临时请假。">跨店支援</button>
+            <button type="button" data-message="周一 08:00–13:00，林可和许晴都要请假。">双岗同时缺人</button>
+            <button type="button" data-message="周一陈晓 13:00–18:00 请假；周一叶舟 18:00–22:00 请假。">两人不同时段</button>
+            <button type="button" data-message="唐悦周一 09:00–12:00 无法到店巡检。">店长巡店冲突</button>
+            <button type="button" data-message="陆遥周一 18:00–22:00 无法上晚班。">晚班无人可替</button>
+            <button type="button" data-message="周六唐悦全天请假，两家店的巡店都无法参加。">跨店全天请假</button>
+            <button type="button" data-message="林可周一 18:00–22:00 想请假。">请假时段无班</button>
+            <button type="button" data-message="周二早上 08:00–13:00 有位收银伙伴想请假。">缺少姓名</button>
+            <button type="button" data-message="林可说周一有事要请假，还没说几点。">缺少时间</button>
+          </div>
+          <button class="primary" id="analyze">分析替班方案</button>
+          <button type="button" id="restart" hidden>重新填写</button>
+        </form>
+        <p id="notice" role="status" hidden></p>
+      </section>
+      <section class="card" id="result"><h2>替班分析</h2><div class="empty"><p>提交请假消息后，这里会显示缺岗和候选人的判定依据。</p></div></section>
+    </div>
+  </div>
+  <div class="content" id="employees-page" hidden>
+    <section class="card"><h1>员工信息</h1>
+      <div id="employee-stores" class="store-switch" role="group" aria-label="员工所属门店"></div>
+      <p class="hint hours-note">本周排班工时按周一至周日汇总，包含跨店支援和店长巡店。</p>
+      <div class="table-wrap"><table><thead><tr><th>姓名</th><th>职位</th><th>本周排班工时</th><th>技能</th></tr></thead><tbody id="staff-list"></tbody></table></div>
+    </section>
+  </div>
+  <div class="content" id="records-page" hidden>
+    <section class="card"><h1>处理记录</h1><div id="record-list"></div></section>
+  </div>
+  <p id="load-error" role="alert" hidden></p>
+</main>
+</body>
+</html>

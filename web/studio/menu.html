@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>咖啡菜单与预约 · CoffeeOps</title><link rel="stylesheet" href="/studio/studio.css"><script defer src="/client.js"></script><script defer src="/studio/studio.js"></script><script defer src="/studio/menu.js"></script></head>
+<body><header class="top"><a class="wordmark" href="menu">CoffeeOps <i>咖啡馆</i></a><nav><a href="menu" aria-current="page">咖啡菜单</a><a href="bar">预约制作台</a><a href="./">排班工作台</a><a href="/">运营总览</a></nav></header>
+<main class="paper"><div class="head"><div><h1>咖啡菜单</h1><p id="service" class="intro" role="status"></p></div><label>选择门店<select id="store"></select></label></div>
+<section aria-labelledby="special-title"><div class="section-title"><h2 id="special-title">专席预约</h2><label>预约日期<select id="day"></select></label></div><p class="note" id="resident"></p><div id="specials" class="specials"></div></section>
+<p id="notice" role="status"></p><section id="receipts" class="receipt"><h2>我的预约</h2><form id="lookup"><label>预约码<input id="ticket" maxlength="20" placeholder="输入预约码"></label><button>查询预约</button></form><div id="saved"></div><div id="receipt" aria-live="polite"></div></section>
+<section><div class="section-title"><h2>常规咖啡</h2></div><div id="filters" class="filters" aria-label="饮品分类"></div><div id="regular" class="regular"></div></section></main></body></html>

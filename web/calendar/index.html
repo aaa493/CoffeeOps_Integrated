@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoffeeOps AI · 排班工作台</title><link rel="stylesheet" href="/calendar/style.css">
+<script defer src="/client.js"></script><script defer src="/widgets.js"></script><script src="/calendar/app.js" defer></script>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><span aria-hidden="true">☕</span><div>CoffeeOps AI<small>门店运营工作台</small></div></div>
+  <nav aria-label="工作台导航"><a href="/calendar/">排班工作台</a><a href="/calendar/menu">咖啡菜单</a><a href="/calendar/bar">预约制作台</a><a href="/calendar/employees">员工信息</a><a href="/calendar/rules">排班规则说明</a><a href="/calendar/records">处理记录</a><a href="/">运营总览</a></nav>
+</aside>
+<main>
+  <div class="content" id="work-page" hidden>
+    <section class="card" id="schedule">
+      <h1>周排班</h1>
+      <p id="schedule-hours" class="hint hours-note"></p>
+      <div id="schedule-stores" class="store-switch" role="group" aria-label="排班门店"></div>
+      <div class="calendar-toolbar">
+        <div class="calendar-controls" role="group" aria-label="排班日期导航">
+          <button type="button" id="previous-week" disabled>上周</button>
+          <label class="calendar-input" for="calendar-date">跳转日期 <input id="calendar-date" type="date"></label>
+          <button type="button" id="next-week" disabled>下周</button>
+          <button type="button" id="current-week" disabled>回到今天</button>
+        </div>
+        <strong id="week-range"></strong>
+      </div>
+      <div id="week" aria-label="选择班表日期"></div>
+      <p class="hint" id="selected-date"></p>
+      <div class="table-wrap"><table class="shift-table"><thead><tr><th>运营阶段</th><th>时段</th><th>持证资深咖啡师</th><th>兼职</th></tr></thead><tbody id="shift-list"></tbody></table></div>
+      <section class="week-requests" aria-labelledby="counter-heading">
+        <div class="section-bar"><h2 id="counter-heading">当日专席与预约</h2>
+          <div><a id="menu-link" href="/calendar/menu">打开菜单</a> · <a id="bar-link" href="/calendar/bar">查看制作队列</a></div></div>
+        <p id="special-duty"></p><ul id="daily-bookings"></ul>
+      </section>
+      <div id="manager-visit" class="visit"></div>
+      <section class="week-requests" aria-labelledby="week-requests-title">
+        <div class="section-bar">
+          <h2 id="week-requests-title">本周请假申请</h2>
+          <button type="button" id="reset-week" disabled>恢复本周初始班表</button>
+        </div>
+        <p id="schedule-notice" role="status" hidden></p>
+        <ul id="week-requests" class="week-requests-list"></ul>
+      </section>
+      <dialog id="schedule-dialog" aria-labelledby="schedule-dialog-title">
+        <form method="dialog">
+          <h2 id="schedule-dialog-title"></h2>
+          <p id="schedule-dialog-detail"></p>
+          <div class="dialog-actions">
+            <button value="back" autofocus>返回</button>
+            <button class="primary" id="schedule-dialog-confirm" value="confirm">确认</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+    <div class="columns" id="dispatch">
+      <section class="card"><h2>提交请假消息</h2>
+        <form id="intake"><label for="message">员工与请假时间</label><p class="hint" id="parser-mode" role="status"></p>
+          <textarea id="message" required maxlength="600"></textarea>
+          <p class="hint" id="intake-date-hint">请输入员工姓名、请假日期和时段。一条消息可提交两名员工的请假。</p>
+          <button class="primary" id="analyze">分析替班方案</button>
+          <button type="button" id="restart" hidden>重新填写</button>
+        </form>
+        <p id="notice" role="status" hidden></p>
+      </section>
+      <section class="card" id="result"><h2>替班分析</h2><div class="empty"><p>提交请假消息后，这里会显示缺岗和候选人的判定依据。</p></div></section>
+    </div>
+    <section class="card" id="leave-scenarios">
+      <h2>交互演练</h2>
+      <p class="hint">场景按当前所选周生成。填入消息后运行分析，再回到上方周排班核对变化。重复演练可恢复本周初始班表。</p>
+      <div id="scenario-list" class="scenario-list"></div>
+    </section>
+  </div>
+  <div class="content" id="employees-page" hidden>
+    <section class="card"><h1>员工档案</h1>
+      <div id="employee-stores" class="store-switch" role="group" aria-label="员工所属门店"></div>
+      <p class="hint hours-note" id="employee-week"></p>
+      <div class="table-wrap"><table class="employee-table"><thead><tr><th>姓名</th><th>员工类别</th><th>常规时薪</th><th>加班时薪</th><th>本周排班工时</th><th>技能标签</th><th>空闲时段</th></tr></thead><tbody id="staff-list"></tbody></table></div>
+    </section>
+  </div>
+  <div class="content" id="rules-page" hidden>
+    <section class="card"><h1>排班规则说明</h1>
+      <p class="hint hours-note">以下为赛题要求在当前演示中的执行口径。时段、工时上限和计费参数为项目模拟设定。</p>
+      <section class="rule-module" aria-labelledby="base-heading">
+        <h2 id="base-heading">基础排班规则</h2>
+        <dl class="rule-list" id="base-rules"></dl>
+      </section>
+      <section class="rule-module" aria-labelledby="adjust-heading">
+        <h2 id="adjust-heading">调整排班规则</h2>
+        <dl class="rule-list" id="adjust-rules"></dl>
+        <h3>正常情况</h3>
+        <dl class="rule-list" id="normal-rules"></dl>
+        <div class="table-wrap"><table><thead><tr><th>员工类别</th><th>常规时薪样例</th><th>加班时薪样例</th><th>每周预算起点</th></tr></thead><tbody id="pay-rules"></tbody></table></div>
+        <h3>异常情况</h3>
+        <dl class="rule-list" id="abnormal-rules"></dl>
+        <h3>极端情况</h3>
+        <dl class="rule-list" id="extreme-rules"></dl>
+      </section>
+      <p class="hint"><a id="scenario-link" href="/calendar/#leave-scenarios">打开三类交互演练</a></p>
+    </section>
+  </div>
+  <div class="content" id="records-page" hidden>
+    <section class="card"><h1>处理记录</h1><p id="record-notice" role="status" hidden></p><div id="record-list"></div></section>
+  </div>
+  <p id="load-error" role="alert" hidden></p>
+</main>
+</body>
+</html>

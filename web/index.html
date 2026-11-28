@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoffeeOps · 门店运营总览</title>
+  <link rel="stylesheet" href="/overview.css"><script defer src="/client.js"></script><script defer src="/overview.js"></script>
+</head>
+<body>
+<header><strong>CoffeeOps</strong><span>门店运营</span></header>
+<main>
+  <h1>运营总览</h1>
+  <section id="desks" aria-label="运营工作台"></section>
+  <p id="status" role="status">正在读取班表…</p>
+  <section aria-labelledby="intake-title">
+    <h2 id="intake-title">受理请假</h2>
+    <form id="intake">
+      <label>班表 <select id="workspace" required></select></label>
+      <label>请假消息 <input id="message" maxlength="600" required placeholder="例如：林可周一早班请假"></label>
+      <button id="submit">分析请假</button><button id="restart" type="button" hidden>重新填写</button>
+    </form>
+    <p id="reply" role="status"></p>
+  </section>
+  <section aria-labelledby="records-title">
+    <div class="toolbar"><h2 id="records-title">请假记录</h2>
+      <label>搜索 <input id="filter" type="search" placeholder="员工、门店或处理状态"></label>
+    </div>
+    <div class="scroll"><table><thead><tr><th>申请人</th><th>门店</th><th>班表</th><th>状态</th><th>记录</th></tr></thead>
+    <tbody id="records"></tbody></table></div>
+  </section>
+  <footer><a href="/employee-snapshot">查看原项目员工快照</a></footer>
+</main></body></html>
+

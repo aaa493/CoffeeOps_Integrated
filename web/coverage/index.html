@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>禾岸咖啡 · 排班工作台</title><link rel="stylesheet" href="/coverage/style.css">
+<script defer src="/client.js"></script><script defer src="/widgets.js"></script><script src="/coverage/app.js" defer></script>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><span aria-hidden="true">☕</span><div>禾岸咖啡<small>连锁门店工作台</small></div></div>
+  <nav aria-label="工作台导航"><a href="/coverage/">排班工作台</a><a href="/coverage/employees">员工信息</a><a href="/coverage/records">处理记录</a><a href="/coverage/rules">排班与成本规则</a><a href="/">运营总览</a></nav>
+</aside>
+<main>
+  <div class="content" id="work-page" hidden>
+    <section class="card" id="schedule">
+      <h1>周排班</h1>
+      <div id="schedule-stores" class="store-switch" role="group" aria-label="排班门店"></div>
+      <div id="week" aria-label="选择星期"></div>
+      <p class="schedule-note" id="duty-note">每段列一名持证负责人。高峰通常配两名兼职，启用三资深方案后显示实际支援人员。</p>
+      <div class="table-wrap">
+        <table class="shift-table" aria-label="分时段在岗排班" aria-describedby="duty-note">
+          <thead><tr><th scope="col">时段</th><th scope="col">时间</th><th scope="col">资深咖啡师</th><th scope="col">兼职 1</th><th scope="col">兼职 2</th></tr></thead>
+          <tbody id="shift-list"></tbody>
+        </table>
+      </div>
+      <div id="manager-visit" class="visit"></div>
+    </section>
+    <div class="columns" id="dispatch">
+      <section class="card"><h2>提交请假消息</h2>
+        <form id="intake"><label for="message">员工与请假时间</label><p class="hint" id="parser-mode" role="status"></p>
+          <textarea id="message" required maxlength="600" placeholder="例如：周六早班林可发烧需要请假。"></textarea>
+          <p class="hint">可在一条消息里说明两位员工的请假情况。</p>
+          <div class="samples" role="group" aria-label="请假示例">
+            <button type="button" data-message="周六早班林可发烧了，明早不能到店。">同店早班</button>
+            <button type="button" data-message="福田店周宁周一早班临时请假。">异常 · 跨店支援</button>
+            <button type="button" data-message="周一 07:30–09:30，林可和许晴都临时请假。">双岗同时缺人</button>
+            <button type="button" data-message="周一陈晓中班请假；周一丁夏 17:00–19:00 请假。">两人不同时段</button>
+            <button type="button" data-message="唐悦周一 09:00–12:00 无法到店巡检。">极端 · 巡店冲突</button>
+            <button type="button" data-message="南山店叶舟周一 11:30–13:30 请假。">正常 · 同店同岗</button>
+            <button type="button" data-message="周六唐悦全天请假，南山店和福田店的巡店都无法参加。">跨店全天请假</button>
+            <button type="button" data-message="周一林可 19:00–21:00 想请假。">请假时段无班</button>
+            <button type="button" data-message="周二 07:30–09:30 一位兼职咖啡师要请假。">缺少姓名</button>
+            <button type="button" data-message="林可说周一有事要请假，还没说几点。">缺少时间</button>
+          </div>
+          <button class="primary" id="analyze">分析替班方案</button>
+          <button type="button" id="restart" hidden>重新填写</button>
+        </form>
+        <p id="notice" role="status" hidden></p>
+      </section>
+      <section class="card" id="result"><h2>替班分析</h2><div class="analysis-preview">
+        <p>提交请假消息后，可查看本次缺口、候选人数、排除原因和成本差额。</p>
+        <dl><dt>正常</dt><dd>本店同岗替班，参考成本持平或下降。</dd>
+        <dt>异常</dt><dd>放宽成本、跨店支援，或核验三名持证资深覆盖高峰。</dd>
+        <dt>极端</dt><dd>可用人手不足，转店长审批运营安排。</dd></dl>
+        <button type="button" id="team-example">查看三资深试算</button><div id="example-result" aria-live="polite"></div></div></section>
+    </div>
+  </div>
+  <div class="content" id="employees-page" hidden>
+    <section class="card"><h1>员工信息</h1>
+      <div id="employee-stores" class="store-switch" role="group" aria-label="员工所属门店"></div>
+      <p class="hint hours-note">本周计划工时合计各门店班次，扣除离岗休息，计入同日跨店调动。确认替班后更新。</p>
+      <div class="table-wrap"><table><thead><tr><th>姓名</th><th>职位</th><th>本周计划工时</th><th>参考时薪</th><th>技能</th></tr></thead><tbody id="staff-list"></tbody></table></div>
+    </section>
+  </div>
+  <div class="content" id="records-page" hidden>
+    <section class="card"><h1>处理记录</h1><div id="record-list"></div></section>
+  </div>
+  <div class="content" id="rules-page" hidden>
+    <header class="rules-header">
+      <div><h1>排班与成本规则</h1><p>适用于禾岸咖啡深圳十家门店的普通营业周</p></div>
+      <a href="/coverage/rules.md">查看完整合规文档</a>
+    </header>
+    <div class="rules-grid">
+      <section class="card rule-card">
+        <h2>高峰与平峰</h2>
+        <p class="rule-key">高峰至少 <strong>1 名持证资深 + 2 名兼职</strong></p>
+        <dl><dt>早高峰</dt><dd>07:30–09:30</dd><dt>午高峰</dt><dd>11:30–13:30</dd><dt>晚高峰</dt><dd>17:00–19:00</dd></dl>
+        <p>交接时由较晚开班的在岗资深接手，遇到休息或请假，由其他在岗持证资深接手。平峰兼职可留空。店长巡店单列。兼职全网协调仍不足时，可确认三名不同的持证资深覆盖整个高峰，逐段扣除请假与离岗休息。</p>
+      </section>
+      <section class="card rule-card">
+        <h2>工时与休息</h2>
+        <dl><dt>全日制</dt><dd>每日最多 8 小时，每周 40 小时</dd><dt>非全日制</dt><dd>自动排班每日最多 4 小时，每周 24 小时</dd></dl>
+        <p>同一员工在各门店的班次合并计算，每周至少休息一天。三个资深主班扣除可离岗休息后各为 8 小时。同日跨店转场预留并计入 30 分钟。</p>
+      </section>
+      <section class="card rule-card">
+        <h2>请假分级与成本</h2>
+        <dl><dt>正常</dt><dd>优先本店同岗，班次参考成本持平或下降。</dd>
+        <dt>异常</dt><dd>先允许同店增费，再找跨店同岗；兼职仍不足时检查三资深组合。</dd>
+        <dt>极端</dt><dd>工时、岗位或在岗人数无法满足，转店长审批限单或调整安排。</dd></dl>
+        <div class="cost-example"><strong>56 元 → 60 元</strong><span>增加 4 元</span></div>
+        <p>例如，2 小时短班从时薪 28 元的员工转给时薪 30 元的员工。调整前后分别用原员工减少、替班人增加的计划工时乘各自参考时薪，含转场工时变化。</p>
+      </section>
+      <section class="card rule-card">
+        <h2>加班与工资核算</h2>
+        <p>全日制标准工时按工作日性质核算加班工资。</p>
+        <dl><dt>工作日延时</dt><dd>至少 150%</dd><dt>休息日工作</dt><dd>安排等时补休，无法补休时至少 200%</dd><dt>法定节假日工作</dt><dd>正常假日工资照付，另付至少 300%</dd></dl>
+        <p>超出日周工时上限会拦截自动替班。实际核薪还需核实合同工资、当月考勤、假别和已发生的加班。</p>
+      </section>
+    </div>
+  </div>
+  <p id="load-error" role="alert" hidden></p>
+</main>
+</body>
+</html>

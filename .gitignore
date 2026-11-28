@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.sqlite3*
+/data/*
+!/data/calendar.sqlite3
+!/data/coverage.sqlite3
+!/data/studio.sqlite3
+*.log
+__pycache__/
+*.py[cod]
